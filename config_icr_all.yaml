@@ -1,0 +1,56 @@
+seed: 3407
+deterministic: true
+
+data:
+  root: "E:/Mechatronics/MVTec AD2"
+  categories: "all"
+  test_split: "test"
+  image_resize: 256
+  image_crop: 224
+  batch_size: 2
+  gpu_micro_batch_size: 1
+  num_workers: 0
+
+model:
+  backbone: "wide_resnet50_2"
+  layers: ["layer2", "layer3"]
+  target_dim: 1024
+  pretrain_embed_dim: 1024
+  pretrain_pool_size: 3
+
+coreset:
+  ratio: 0.01
+  projection_dim: 128
+
+scoring:
+  knn_k: 9
+  reweight_nb: 3
+
+illumination:
+  enabled: true
+  # گزینه‌های حالت امتیازدهی برای جدول Ablation مقاله:
+  # "litp"       -> روش پیشنهادی (تصویر متعامد بر زیرفضای روشنایی محلی + کالیبراسیون واریانس)
+  # "isotropic"  -> تعدیل اسکالر فاصله بر اساس واریانس نرمال‌شده روشنایی
+  # "proto_only" -> فقط میانگین‌گیری لنگریافته ویژگی‌ها در نورهای مختلف بدون وزن‌دهی فاصله
+  # "baseline"   -> PatchCore استاندارد روی همان معماری و پیش‌پردازش
+  scoring_mode: "litp"
+  num_aug_views: 4
+  stratified_views: true
+  proto_aug_weight: 0.45
+  brightness_jitter: 0.25
+  gamma_min: 0.75
+  gamma_max: 1.35
+  shading_strength: 0.25
+  backlight_strength: 0.28
+  beta_parallel: 1.75
+  beta_ortho: 0.12
+  beta_isotropic: 0.50
+  max_rel_variance: 8.0
+  max_parallel_tol_sq: 9.0
+  max_ortho_tol_sq: 1.6
+  gaussian_sigma: 4.0
+  l2_normalize_embeddings: false
+  eps: 1.0e-6
+
+output:
+  dir: "E:/patchcore_project/outputs/icr_v2_all"

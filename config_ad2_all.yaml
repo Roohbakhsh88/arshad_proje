@@ -1,0 +1,18 @@
+root: "E:/Mechatronics/MVTec AD2"
+categories: "all"
+test_split: "test_public"
+seed: 3407
+device: "cuda:0"
+output_dir: "E:/patchcore_project/outputs/baseline_all"
+data:
+  continue_on_error: false
+model:
+  name: "wide_resnet50_2"
+  layers: ["layer2", "layer3"]
+patchcore:
+  pretrained: true
+  image_size: 224
+  batch_size: 16
+  num_workers: 0
+  coreset_sampling_ratio: 0.1
+  n_neighbors: 1

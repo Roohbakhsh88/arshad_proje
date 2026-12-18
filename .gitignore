@@ -221,3 +221,38 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Dataset
+datasets/
+dataset/
+data/
+
+# Model weights
+*.pth
+*.pt
+*.ckpt
+*.onnx
+
+# Experiment outputs
+outputs/
+results/
+runs/
+wandb/
+
+# Temporary files
+*.log
+*.tmp
+.DS_Store
+
+# Sensitive files
+.env
+.env.*
+!.env.example
+

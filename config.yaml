@@ -1,0 +1,28 @@
+seed: 3407
+deterministic: true
+
+data:
+  root: "E:/Mechatronics/MVTec AD2"
+  categories: "all"
+  image_resize: 256
+  image_crop: 224
+  batch_size: 8
+  num_workers: 0
+
+model:
+  backbone: "wide_resnet50_2"
+  layers: ["layer2", "layer3"]
+  target_dim: 1024
+  pretrain_embed_dim: 1024
+  pretrain_pool_size: 3
+
+coreset:
+  ratio: 0.01
+  projection_dim: 128
+
+scoring:
+  knn_k: 9
+  reweight_nb: 3
+
+output:
+  dir: "E:/patchcore_project/outputs/baseline_all"
